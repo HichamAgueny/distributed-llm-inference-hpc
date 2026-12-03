@@ -1,0 +1,3 @@
+# Exercise 6 — Compare frameworks and scalability
+
+**Goal:** interpret evidence, not just identify a winner. Combine results across groups in `results/examples/comparison.csv` (copy it to an ignored local output path before filling). Compare one vs four GPUs within each engine; then compare equivalent two-node configurations if available. Default TP/PP differs between engines, so label unmatched comparisons as configuration comparisons. Identify where throughput increases or latency worsens. Explain communication cost, scheduling and the small model's capacity. List the additional measurements needed for a defensible cross-engine conclusion.

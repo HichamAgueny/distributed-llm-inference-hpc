@@ -1,0 +1,9 @@
+# Common online benchmark
+
+Start a server and confirm the API is ready. Use `./benchmarking/benchmark_serving.sh JOBID {vllm|trtllm} --isl 128 --osl 32 --requests 8 --concurrency 1 4 8`. The SSH wrapper runs on the first allocated node using the corresponding container without GPU access. The Python client imports `aiohttp`, not torch or TensorRT-LLM. If running directly against a permitted endpoint, use `python3 benchmarking/benchmark_serving.py --help`.
+
+The benchmark sends identical random token ID prompts at each concurrency level and uses actual server usage counts. Closed-loop concurrency is the maximum number of outstanding client requests, not the GPU batch size or a fixed arrival rate. Warmup is excluded. Failed requests and token-count mismatches are saved and stop the benchmark. Do not compare invalid runs. If the engine rejects `ignore_eos`, token IDs or streaming usage, diagnose the API version; do not silently substitute estimated token counts.
+
+Default: ISL=512, OSL=128, 32 requests, warmup=2, concurrency 1/4/8/16. TTFT, TPOT, ITL (inter-event estimate), E2E, requests/s and tokens/s are computed from streaming responses. TPOT includes any final response overhead. Repeated prompts across configurations may benefit from prefix caching; record the engine's cache setting and use cold or comparable warm states. Use longer runs (e.g. 1000 requests) and repetitions for defensible P99 estimates.
+
+For plotting, install `requirements.txt` in a separate CPU Python environment if needed. `python3 benchmarking/plot_benchmark.py <run1> <run2>` generates comparative PNGs, and `python3 benchmarking/compare_benchmarks.py <run1> <run2>` prints a CSV table. Record model revision, dtype, GPU layout, server scheduler limits, cache behavior, hardware and repetitions in the worksheet. Do not treat total tokens/s divided by GPU count as measured per-GPU throughput.

@@ -1,0 +1,3 @@
+# Exercise 4 — Two-node inference
+
+**Goal:** validate model distribution and communication. In the morning, use `./submit.sh vllm 8gpu serve` (TP=4/PP=2), inspect Ray resource totals and run chat/monitoring. In the afternoon, use `./submit.sh trtllm 8gpu nccl-test`, verify rank placement, expected all-reduce sum 36 and CXI selection, then start `./submit.sh trtllm 8gpu serve` (TP=8/PP=1). Observe GPU activity on both nodes while issuing requests. Inspect communicator and network logs from the actual serving job. Why is the NCCL test alone insufficient to prove distributed inference? Cancel servers when done.
